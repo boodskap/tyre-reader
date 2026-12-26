@@ -6,6 +6,10 @@ A small battery box for the cab of a vehicle that you can print and build yourse
 
 The case is 83 × 81 × 24 mm, plus 1.4 mm at the battery latch and 6 mm at the turning bar.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!IMPORTANT]
 > This is a proof of concept, meant for a company to take and develop into a finished product. The program compiles and its logic is tested on a computer, but nothing has been printed, wired, heard a real valve cap or been in a vehicle yet. Have someone qualified check the design and the wiring before you use it.
 
@@ -146,9 +150,7 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. If your buzzer
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#tyre-pressure-reader).
 
 The board replaces the wiring above, and D0 needs no cutting. The radio boards are the same bought ones, and the program does not change. In a vehicle it is the better choice, because fewer loose wires shake.
 
