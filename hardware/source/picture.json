@@ -1,0 +1,224 @@
+{
+ "model": "model.json",
+ "out": "../../docs/images",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "lock": "teal",
+  "cell": "lipo",
+  "charger": "pcb",
+  "radio": "xiao_radio:90",
+  "buzzer": "pcb"
+ },
+ "cutaway": {
+  "turn": {
+   "x": 90
+  },
+  "cut": [
+   "lid",
+   "pack",
+   "case"
+  ],
+  "plane": {
+   "axis": "z",
+   "at": 20.6,
+   "remove": "+"
+  },
+  "hide": [
+   "lock"
+  ],
+  "view": [
+   0.35,
+   -1,
+   0.12
+  ],
+  "scene": [
+   {
+    "name": "panel",
+    "box": [
+     190,
+     150,
+     10
+    ],
+    "at": [
+     0,
+     38,
+     -5.2
+    ],
+    "look": "dark"
+   },
+   {
+    "name": "tyre",
+    "cylinder": [
+     52,
+     34
+    ],
+    "axis": "z",
+    "at": [
+     172,
+     -8,
+     0
+    ],
+    "look": "rubber"
+   },
+   {
+    "name": "rim",
+    "cylinder": [
+     33,
+     36
+    ],
+    "axis": "z",
+    "at": [
+     172,
+     -8,
+     0
+    ],
+    "look": "metal"
+   },
+   {
+    "name": "hub",
+    "cylinder": [
+     10,
+     41
+    ],
+    "axis": "z",
+    "at": [
+     172,
+     -8,
+     0
+    ],
+    "look": "steel"
+   },
+   {
+    "name": "stem",
+    "cylinder": [
+     1.6,
+     48
+    ],
+    "axis": "z",
+    "at": [
+     154,
+     11,
+     0
+    ],
+    "look": "black"
+   },
+   {
+    "name": "cap",
+    "cylinder": [
+     4.6,
+     8
+    ],
+    "axis": "z",
+    "at": [
+     154,
+     11,
+     27
+    ],
+    "look": "blue"
+   }
+  ],
+  "labels": {
+   "buzzer": [
+    "Buzzer",
+    "beeps for a low tyre",
+    "l"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "hears the caps, reports",
+    "r"
+   ],
+   "cell": [
+    "LiPo battery",
+    "1800 mAh",
+    "r"
+   ],
+   "charger": [
+    "Charger board",
+    "in the pack",
+    "l"
+   ],
+   "case": [
+    "Case",
+    "screwed inside the cab",
+    "l"
+   ],
+   "panel": [
+    "Panel in the cab",
+    "low, out of the sun",
+    "l"
+   ],
+   "cap": [
+    "Bluetooth valve cap",
+    "one on each wheel, bought",
+    "r"
+   ],
+   "tyre": [
+    "Wheel, drawn small",
+    "up to six",
+    "r"
+   ]
+  }
+ },
+ "exploded": {
+  "view": [
+   0.5,
+   -1,
+   0.75
+  ],
+  "rows": [
+   "lock",
+   [
+    "lid",
+    "pack"
+   ],
+   [
+    "radio",
+    "buzzer",
+    "cell",
+    "charger"
+   ],
+   "cover",
+   "case"
+  ],
+  "labels": {
+   "lock": [
+    "Turning bar",
+    "printed, holds the pack"
+   ],
+   "lid": [
+    "Lid",
+    "printed, 4 screws"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "radio": [
+    "XIAO Sense + LoRa",
+    "nRF52840, Wio-SX1262"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh, protected"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C, protected"
+   ],
+   "cover": [
+    "Battery pack cover",
+    "printed, 3 screws"
+   ],
+   "case": [
+    "Case",
+    "printed"
+   ],
+   "buzzer": [
+    "Buzzer board",
+    "active, 3.3 to 5 V"
+   ]
+  }
+ }
+}

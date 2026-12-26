@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T06:20:00Z"
+ },
+ "title": "Tyre pressure reader",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Let air out of a tyre and hear it"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, wire and put it together"
+  },
+  {
+   "title": "Compare materials",
+   "about": "ASA or PETG in a hot cab"
+  }
+ ]
+}

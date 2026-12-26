@@ -1,0 +1,31 @@
+partdown 3
+assembly "Tyre pressure reader" {
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use charger = part("charger.part")
+  use radio = part("radio.part")
+  use buzzer = part("buzzer.part")
+  use lock = part("lock.part")
+  param lift = 0 deg in 0..60 deg "Tip the pack out"
+  param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  param turn = 0 deg in 0..90 deg "Turn the pack's lock aside"
+  joint lid_on = fixed(case.home, lid.home, same_way: true)
+  // The pack tips about its lower edge at the hinge end
+  frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
+  joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
+  joint cover_on = fixed(pack.home, cover.home, same_way: true)
+  joint cell_in = fixed(pack.cell_seat, cell.foot)
+  joint charger_in = fixed(pack.board_seat, charger.foot)
+  // The two boards lie on their side. The USB socket is reached with the lid off, to load the firmware
+  frame radio_at = place(origin: [21 mm, 62 mm, 2.2 mm], z: [0, 0, 1])
+  joint radio_in = fixed(radio_at, radio.foot)
+  // The buzzer board lies under the slots in the lid, on foam tape level with the posts for the circuit board
+  frame buzzer_at = place(origin: [-14 mm, 66 mm, 4.7 mm], z: [0, 0, 1], x: [0, 1, 0])
+  joint buzzer_in = fixed(buzzer_at, buzzer.foot)
+  // The bar keeps the pack in, also if its own latch lets go. It turns aside over the lid
+  frame lock_at = place(origin: [case.lock_x, 45.8 mm, 23.6 mm], z: [0, 0, 1], x: [cos(turn), sin(turn), 0])
+  joint lock_on = fixed(lock_at, lock.seat, same_way: true)
+}

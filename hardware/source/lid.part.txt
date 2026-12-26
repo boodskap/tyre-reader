@@ -1,0 +1,31 @@
+partdown 3
+part "Lid" {
+  use case = part("case.part")
+  material "ASA"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  let room = case.room
+  let width = room + 2.6 mm
+  // Covers the electronics bay, level with the pack's face
+  sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
+  plate = extrude(plan, 2 mm)
+  far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
+  // The screw of the pack's lock goes through here into the case
+  lock_hole = hole(plate.top, at: [[case.lock_x, 45.8 mm]], d: 3.3 mm)
+  // Slots above the buzzer, for the one on the circuit board and for the bought buzzer board
+  sketch sound_plan on plate.top { slots = repeat(rect(2 mm, 10 mm, corner: 0.9 mm), at: [[-30.5 mm, 68 mm], [-26.8 mm, 68 mm], [-23.1 mm, 68 mm], [-19.4 mm, 68 mm]]) }
+  sound_slots = cut(sound_plan)
+  // Says what it is, with a small tyre. It reads right with the battery pack at the bottom
+  sketch words_plan on plate.top {
+    name = text("TYRE READER", height: 4.6 mm, font: bold, at: [8 mm, 55 mm], align: center)
+    tyre = circle(d: 13 mm, center: [8 mm, 68.4 mm]) - circle(d: 9 mm, center: [8 mm, 68.4 mm])
+    hub = circle(d: 3.4 mm, center: [8 mm, 68.4 mm])
+  }
+  words = cut(words_plan, depth: 0.6 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.bottom, at: [0, 50 mm])
+}
