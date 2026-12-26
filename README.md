@@ -157,6 +157,8 @@ The board replaces the wiring above, and D0 needs no cutting. The radio boards a
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/tyre_reader_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 Everything is in [`hardware/pcb`](hardware/pcb): a KiCad 9 project, and in [`fabrication`](hardware/pcb/fabrication) the files for the board maker, the parts list, the [schematic](hardware/pcb/fabrication/tyre_reader_schematic.pdf) and an [assembly drawing](hardware/pcb/fabrication/tyre_reader_assembly_drawing.pdf). Order [`tyre_reader_gerbers.zip`](hardware/pcb/fabrication/tyre_reader_gerbers.zip) with 2 layers, 1.6 mm thick, with a lead-free finish. It is 64 × 35 mm with one corner cut out. The shop part numbers are left empty, because we have not checked any.
 
 Compared with the hand wiring, it adds protection against a reversed battery (Q1), two capacitors at the radio's supply, and its own buzzer in place of the buzzer board.
