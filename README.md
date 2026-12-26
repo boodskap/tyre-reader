@@ -175,12 +175,10 @@ The programs load from the Arduino IDE over USB-C. **Fit the antenna before you 
 1. In Preferences, add this board address: `https://files.seeedstudio.com/arduino/package_seeeduino_boards_index.json`
 2. In Boards Manager, install **Seeed nRF52 Boards**, the ones without "mbed" in the name. In Library Manager, install **RadioLib 8.0.0**.
 3. **Find your caps.** Open `firmware/cap_finder`, choose **Seeed XIAO nRF52840 Sense**, upload, and open the Serial Monitor. Screw on one cap at a time, wait for its line, and write down "number for the settings" with the tyre that it goes to. Mark the cap too. Caps talk when the pressure changes, so let a little air out if nothing comes.
-4. Change the 16 numbers of `LINK_KEY` in [`config.h`](firmware/tyre_reader/config.h) to the ones in your receiver. The key in this repository is public, so anybody could pose as your sensor with it. Do not publish yours. This prints a new one, if you have Python:
-   ```sh
-   python3 -c "import secrets; print(', '.join('0x%02X' % b for b in secrets.token_bytes(16)))"
-   ```
-5. Open `firmware/tyre_reader` and upload it. If the port does not appear, press the reset button twice quickly.
-6. In the Serial Monitor, type `help`, and enter the numbers of your caps as `tag_number_1` to `tag_number_6`, and your `low_kpa`.
+4. Open `firmware/tyre_reader` and upload it. If the port does not appear, press the reset button twice quickly.
+5. In the Serial Monitor, type `help`, and enter the numbers of your caps as `tag_number_1` to `tag_number_6`, and your `low_kpa`.
+
+**Then give it the key of your home.** Until then it speaks with a key that is published in this repository, so anybody could pose as your sensor. On the receiver's page, open **Add a sensor** and press **Show the line**. With the sensor on USB, open the Serial Monitor, with line ending "New Line", send that line, and close the Serial Monitor again. You can do this now, before you close the case.
 
 The buzzer gives a short beep at the start. The light on the XIAO blinks green once when the radio works, and red five times when it does not.
 
